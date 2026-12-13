@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CT-2 Practice Hub: Bootstrap 5.3 & CSS Question Bank</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0d1117',
+            charcoal: '#161b22',
+            slateborder: '#30363d',
+            slatehover: '#1f242c',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar & smooth micro-interactions */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(139, 148, 158, 0.3); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(139, 148, 158, 0.5); }
+
+    .code-inline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875em;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.375rem;
+    }
+    html.dark .code-inline {
+      background-color: rgba(110, 118, 129, 0.22);
+      color: #a5d6ff;
+      border: 1px solid rgba(110, 118, 129, 0.3);
+    }
+    html:not(.dark) .code-inline {
+      background-color: #eef2ff;
+      color: #4338ca;
+      border: 1px solid #c7d2fe;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-card {
+      animation: fadeSlide 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0d1117] dark:text-[#e6edf3] font-sans antialiased transition-colors duration-200">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-[#30363d] bg-white/90 dark:bg-[#161b22]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold shadow-md shadow-indigo-500/20 shrink-0">
+          CT2
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">CT-2 Practice Hub</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-[#8b949e] truncate">Bootstrap 5.3 &amp; CSS Question Bank (80 MCQs)</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Utility Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Study Mode Pill -->
+        <div class="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-[#0d1117] border border-slate-200 dark:border-[#30363d]">
+          <button id="btn-mode-practice" onclick="setStudyMode('practice')" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-indigo-600 text-white shadow-sm">
+            Instant Practice
+          </button>
+          <button id="btn-mode-exam" onclick="setStudyMode('exam')" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-[#8b949e] hover:text-slate-900 dark:hover:text-white">
+            Mock Exam
+          </button>
+        </div>
+
+        <!-- Navigator Drawer Toggle (Mobile/Tablet) -->
+        <button onclick="togglePaletteDrawer()" title="Question Navigator" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-[#30363d] bg-white dark:bg-[#0d1117] hover:bg-slate-100 dark:hover:bg-[#1f242c] text-slate-600 dark:text-[#8b949e]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="btn-theme" onclick="toggleTheme()" title="Toggle Light/Dark Theme" class="p-2 rounded-xl border border-slate-200 dark:border-[#30363d] bg-white dark:bg-[#0d1117] hover:bg-slate-100 dark:hover:bg-[#1f242c] text-slate-600 dark:text-[#8b949e] transition-colors">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+
+    <!-- Deck Filter Bar & Stats Strip -->
+    <div id="practice-controls-bar" class="mb-6 space-y-4">
+      <!-- Top Filter Tabs + Action Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Deck Pills -->
+        <div class="flex flex-wrap items-center gap-2" id="deck-tabs">
+          <button onclick="setDeck('all')" data-deck="all" class="deck-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm">
+            All Questions <span class="ml-1 opacity-80">(80)</span>
+          </button>
+          <button onclick="setDeck('bootstrap')" data-deck="bootstrap" class="deck-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] text-slate-700 dark:text-[#c9d1d9] hover:border-indigo-500">
+            Bootstrap 5.3 <span class="ml-1 opacity-70">(40)</span>
+          </button>
+          <button onclick="setDeck('css')" data-deck="css" class="deck-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] text-slate-700 dark:text-[#c9d1d9] hover:border-indigo-500">
+            CSS <span class="ml-1 opacity-70">(40)</span>
+          </button>
+          <button onclick="setDeck('mistakes')" data-deck="mistakes" class="deck-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] text-rose-600 dark:text-rose-400 hover:border-rose-500">
+            Mistakes <span id="badge-mistakes" class="ml-1 px-1.5 py-0.5 text-[11px] rounded-md bg-rose-500/15">0</span>
+          </button>
+          <button onclick="setDeck('bookmarks')" data-deck="bookmarks" class="deck-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] text-amber-600 dark:text-amber-400 hover:border-amber-500">
+            Bookmarked <span id="badge-bookmarks" class="ml-1 px-1.5 py-0.5 text-[11px] rounded-md bg-amber-500/15">0</span>
+          </button>
+        </div>
+
+        <!-- Secondary Controls: Section Dropdown, Shuffle, Reset -->
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="section-filter" onchange="setSectionFilter(this.value)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] text-slate-700 dark:text-[#c9d1d9] focus:outline-none focus:ring-2 focus:ring-indigo-500 max-w-[230px]">
+            <option value="all">All Sections</option>
+          </select>
+
+          <button id="btn-shuffle" onclick="toggleShuffle()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] text-slate-700 dark:text-[#c9d1d9] hover:border-indigo-500 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span id="shuffle-label">Shuffle: Off</span>
+          </button>
+
+          <button onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] text-slate-500 dark:text-[#8b949e] hover:text-rose-500 hover:border-rose-500/50 transition-colors">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Metrics Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="p-3 rounded-xl bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] flex items-center justify-between">
+          <span class="text-xs text-slate-500 dark:text-[#8b949e]">Solved</span>
+          <span id="stat-solved" class="text-sm font-bold font-mono text-indigo-600 dark:text-indigo-400">0 / 80</span>
+        </div>
+        <div class="p-3 rounded-xl bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] flex items-center justify-between">
+          <span class="text-xs text-slate-500 dark:text-[#8b949e]">Accuracy</span>
+          <span id="stat-accuracy" class="text-sm font-bold font-mono text-emerald-600 dark:text-emerald-400">0%</span>
+        </div>
+        <div class="p-3 rounded-xl bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] flex items-center justify-between">
+          <span class="text-xs text-slate-500 dark:text-[#8b949e]">Current Streak</span>
+          <span id="stat-streak" class="text-sm font-bold font-mono text-amber-600 dark:text-amber-400">0 🔥</span>
+        </div>
+        <div class="p-3 rounded-xl bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] flex items-center justify-between">
+          <span class="text-xs text-slate-500 dark:text-[#8b949e]">Best Streak</span>
+          <span id="stat-best-streak" class="text-sm font-bold font-mono text-violet-600 dark:text-violet-400">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exam Mode Header Banner (Shown only during Mock Exam) -->
+    <div id="exam-banner" class="hidden mb-6 p-4 rounded-2xl bg-indigo-950/30 border border-indigo-500/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 rounded-xl bg-indigo-500/20 text-indigo-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm font-bold text-indigo-900 dark:text-indigo-200">CT-2 Mock Examination in Progress</h2>
+            <span id="exam-scope-badge" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-600 dark:text-indigo-300">80 Questions</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-[#8b949e]">1 mark per question • No negative marking • Answers revealed upon submission</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+        <div id="exam-timer-box" class="px-3.5 py-2 rounded-xl bg-white dark:bg-[#0d1117] border border-slate-200 dark:border-[#30363d] font-mono text-sm font-bold text-slate-800 dark:text-emerald-400">
+          40:00
+        </div>
+        <button onclick="openSubmitExamModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/20 transition-all">
+          Submit Exam
+        </button>
+      </div>
+    </div>
+
+    <!-- Exam Setup Screen (Shown when switching to Mock Exam before starting) -->
+    <div id="exam-setup-view" class="hidden max-w-2xl mx-auto my-8 p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] shadow-xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 mb-4">
+        Official Simulation Mode
+      </div>
+      <h2 class="text-2xl font-bold mb-2">Configure CT-2 Mock Exam</h2>
+      <p class="text-sm text-slate-600 dark:text-[#8b949e] mb-6">
+        Test yourself under real exam conditions. Instant feedback is disabled until you submit your paper.
+      </p>
+
+      <div class="space-y-4 mb-6">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#8b949e] mb-2">Select Exam Paper</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button onclick="selectExamPaper('all')" data-paper="all" class="exam-paper-btn p-3.5 rounded-xl border-2 border-indigo-500 bg-indigo-500/10 text-left transition-all">
+              <div class="font-bold text-sm">Full Combined</div>
+              <div class="text-xs text-slate-500 dark:text-[#8b949e]">80 MCQs (80 Marks)</div>
+            </button>
+            <button onclick="selectExamPaper('bootstrap')" data-paper="bootstrap" class="exam-paper-btn p-3.5 rounded-xl border border-slate-200 dark:border-[#30363d] hover:border-indigo-500/50 text-left transition-all">
+              <div class="font-bold text-sm">Bootstrap 5.3</div>
+              <div class="text-xs text-slate-500 dark:text-[#8b949e]">40 MCQs (40 Marks)</div>
+            </button>
+            <button onclick="selectExamPaper('css')" data-paper="css" class="exam-paper-btn p-3.5 rounded-xl border border-slate-200 dark:border-[#30363d] hover:border-indigo-500/50 text-left transition-all">
+              <div class="font-bold text-sm">CSS Bank</div>
+              <div class="text-xs text-slate-500 dark:text-[#8b949e]">40 MCQs (40 Marks)</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 dark:border-[#30363d] bg-slate-50 dark:bg-[#0d1117] cursor-pointer">
+            <div>
+              <div class="text-sm font-semibold">40-Minute Timer</div>
+              <div class="text-xs text-slate-500 dark:text-[#8b949e]">Auto-submits at 00:00</div>
+            </div>
+            <input id="exam-timer-toggle" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded" />
+          </label>
+
+          <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 dark:border-[#30363d] bg-slate-50 dark:bg-[#0d1117] cursor-pointer">
+            <div>
+              <div class="text-sm font-semibold">Randomize Order</div>
+              <div class="text-xs text-slate-500 dark:text-[#8b949e]">Shuffle question sequence</div>
+            </div>
+            <input id="exam-shuffle-toggle" type="checkbox" class="w-4 h-4 accent-indigo-600 rounded" />
+          </label>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3">
+        <button onclick="setStudyMode('practice')" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-[#8b949e] hover:bg-slate-100 dark:hover:bg-[#1f242c]">
+          Back to Practice
+        </button>
+        <button onclick="startMockExam()" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25 transition-all">
+          Start Mock Exam →
+        </button>
+      </div>
+    </div>
+
+    <!-- Exam Scorecard View (Shown after submitting Mock Exam) -->
+    <div id="exam-result-view" class="hidden space-y-6">
+      <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-200 dark:border-[#30363d]">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 mb-2">
+              Exam Completed
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">CT-2 Performance Report</h2>
+            <p id="exam-time-taken" class="text-xs sm:text-sm text-slate-500 dark:text-[#8b949e] mt-1">Completed in 12m 34s</p>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="text-right">
+              <div class="text-xs uppercase tracking-wider text-slate-500 dark:text-[#8b949e]">Final Score</div>
+              <div id="exam-final-score" class="text-3xl sm:text-4xl font-extrabold text-indigo-600 dark:text-indigo-400 font-mono">0 / 80</div>
+            </div>
+            <div id="exam-percentage-badge" class="w-16 h-16 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center font-mono font-bold text-lg text-indigo-600 dark:text-indigo-300">
+              0%
+            </div>
+          </div>
+        </div>
+
+        <!-- Breakdown Stats -->
+        <div class="grid grid-cols-3 gap-3 my-6">
+          <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+            <div class="text-xs text-emerald-700 dark:text-emerald-400 font-medium">Correct</div>
+            <div id="res-correct" class="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20">
+            <div class="text-xs text-rose-700 dark:text-rose-400 font-medium">Incorrect</div>
+            <div id="res-wrong" class="text-2xl font-bold font-mono text-rose-600 dark:text-rose-400 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-500/10 border border-slate-500/20">
+            <div class="text-xs text-slate-600 dark:text-[#8b949e] font-medium">Unanswered</div>
+            <div id="res-skipped" class="text-2xl font-bold font-mono text-slate-700 dark:text-slate-300 mt-1">0</div>
+          </div>
+        </div>
+
+        <!-- Section-wise Accuracy Breakdown -->
+        <div class="mb-6">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-[#8b949e] mb-3">Section-Wise Accuracy</h3>
+          <div id="section-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-[#30363d]">
+          <div class="flex flex-wrap gap-2" id="review-filter-btns">
+            <button onclick="filterExamReview('all')" data-rfilter="all" class="rfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white">All</button>
+            <button onclick="filterExamReview('correct')" data-rfilter="correct" class="rfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-[#0d1117] text-slate-600 dark:text-[#8b949e]">Correct</button>
+            <button onclick="filterExamReview('wrong')" data-rfilter="wrong" class="rfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-[#0d1117] text-slate-600 dark:text-[#8b949e]">Incorrect</button>
+            <button onclick="filterExamReview('unanswered')" data-rfilter="unanswered" class="rfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-[#0d1117] text-slate-600 dark:text-[#8b949e]">Unanswered</button>
+          </div>
+
+          <div class="flex gap-2">
+            <button onclick="setStudyMode('exam')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white">
+              Retake Exam
+            </button>
+            <button onclick="setStudyMode('practice')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-[#30363d] hover:bg-slate-100 dark:hover:bg-[#1f242c]">
+              Return to Practice
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Answer Review List -->
+      <div id="exam-review-list" class="space-y-4"></div>
+    </div>
+
+    <!-- Active Question Workspace (Shared by Practice Mode & Active Exam Mode) -->
+    <div id="workspace-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left/Center: Question Card (8 cols) -->
+      <div class="lg:col-span-8 space-y-4">
+
+        <!-- Empty State (e.g. 0 mistakes or 0 bookmarks) -->
+        <div id="empty-deck-state" class="hidden p-10 rounded-2xl bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] text-center">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-500 mx-auto flex items-center justify-center mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h3 id="empty-title" class="text-lg font-bold mb-1">No Questions Here</h3>
+          <p id="empty-desc" class="text-sm text-slate-500 dark:text-[#8b949e] mb-4">You currently have no items in this filter.</p>
+          <button onclick="setDeck('all')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white">
+            Browse All 80 Questions
+          </button>
+        </div>
+
+        <!-- Question Card -->
+        <div id="question-card" class="animate-card p-5 sm:p-7 rounded-2xl bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] shadow-sm">
+          <!-- Meta Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100 dark:border-[#30363d]">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="q-counter" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
+                Question 1 of 80
+              </span>
+              <span id="q-module-badge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-violet-500/15 text-violet-700 dark:text-violet-300">
+                Bootstrap 5.3
+              </span>
+              <span id="q-section-badge" class="text-xs font-medium text-slate-500 dark:text-[#8b949e]">
+                Section A – Fundamentals
+              </span>
+            </div>
+
+            <!-- Bookmark Button -->
+            <button id="btn-bookmark" onclick="toggleBookmarkCurrent()" title="Bookmark Question (Shortcut: B or F)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-[#30363d] hover:border-amber-500/50 transition-colors text-slate-500 dark:text-[#8b949e]">
+              <svg id="bookmark-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+              <span id="bookmark-text">Bookmark</span>
+            </button>
+          </div>
+
+          <!-- Question Prompt -->
+          <h2 id="q-text" class="text-base sm:text-lg font-semibold leading-relaxed mb-4">
+            Loading question...
+          </h2>
+
+          <!-- Optional Syntax-Highlighted Code Block -->
+          <div id="q-code-wrapper" class="hidden mb-5 rounded-xl overflow-hidden border border-slate-200 dark:border-[#30363d] bg-slate-900 dark:bg-[#0d1117]">
+            <div class="px-3.5 py-1.5 bg-slate-800/80 dark:bg-[#161b22] border-b border-slate-700 dark:border-[#30363d] flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">HTML / Code Snippet</span>
+              <div class="flex gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/70"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/70"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/70"></span>
+              </div>
+            </div>
+            <pre class="p-4 text-xs sm:text-sm font-mono text-sky-300 overflow-x-auto leading-relaxed"><code id="q-code"></code></pre>
+          </div>
+
+          <!-- Options List -->
+          <div id="options-container" class="space-y-3"></div>
+
+          <!-- Instant Feedback Panel (Practice Mode Only) -->
+          <div id="feedback-panel" class="hidden mt-6 p-4 sm:p-5 rounded-xl border transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span id="fb-status-icon" class="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold"></span>
+                <span id="fb-status-title" class="font-bold text-sm sm:text-base">Correct Answer!</span>
+              </div>
+              <span id="fb-topic-badge" class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/25">
+                Topic: Frontend framework
+              </span>
+            </div>
+            <p id="fb-explanation" class="text-xs sm:text-sm text-slate-700 dark:text-[#c9d1d9] leading-relaxed">
+              Explanation text goes here.
+            </p>
+          </div>
+
+          <!-- Bottom Card Navigation -->
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-[#30363d] flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-prev" onclick="prevQuestion()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-[#30363d] bg-slate-50 dark:bg-[#0d1117] hover:bg-slate-100 dark:hover:bg-[#1f242c] disabled:opacity-40 disabled:pointer-events-none transition-colors">
+              ← Previous
+            </button>
+
+            <div class="flex items-center gap-2">
+              <button id="btn-retry" onclick="retryCurrentQuestion()" class="hidden px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-[#30363d] hover:bg-slate-100 dark:hover:bg-[#1f242c] text-slate-600 dark:text-[#8b949e] transition-colors">
+                Retry Question
+              </button>
+              <button id="btn-next" onclick="nextQuestion()" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition-colors">
+                Next Question →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Keyboard Shortcuts Hint Footer -->
+        <div class="hidden sm:flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/60 dark:bg-[#161b22]/60 border border-slate-200/80 dark:border-[#30363d]/80 text-[11px] text-slate-500 dark:text-[#8b949e]">
+          <div class="flex items-center gap-4">
+            <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-[#0d1117] font-mono">A</kbd>-<kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-[#0d1117] font-mono">D</kbd> or <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-[#0d1117] font-mono">1</kbd>-<kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-[#0d1117] font-mono">4</kbd> Select Option</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-[#0d1117] font-mono">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-[#0d1117] font-mono">→</kbd> Navigate</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-[#0d1117] font-mono">F</kbd> Bookmark</span>
+          </div>
+          <span>Progress auto-saved locally</span>
+        </div>
+      </div>
+
+      <!-- Right: Question Grid Palette (4 cols on Desktop, Slide-over Drawer on Mobile) -->
+      <aside id="palette-sidebar" class="hidden lg:block lg:col-span-4 sticky top-20">
+        <div class="p-5 rounded-2xl bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold">Question Navigator</h3>
+            <span id="palette-count" class="text-xs font-mono text-slate-500 dark:text-[#8b949e]">80 items</span>
+          </div>
+
+          <!-- Legend -->
+          <div id="palette-legend" class="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-[#8b949e] pb-3 mb-3 border-b border-slate-100 dark:border-[#30363d]">
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></i> Correct</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></i> Wrong</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm border border-amber-400 inline-block"></i> Flagged</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-slate-200 dark:bg-[#0d1117] border border-slate-300 dark:border-[#30363d] inline-block"></i> Unseen</span>
+          </div>
+
+          <!-- Grid Buttons -->
+          <div id="palette-grid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-8 gap-1.5 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Mobile Palette Drawer Overlay -->
+  <div id="mobile-palette-modal" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div onclick="togglePaletteDrawer()" class="absolute inset-0 bg-black/60 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-80 max-w-[88vw] bg-white dark:bg-[#161b22] border-l border-slate-200 dark:border-[#30363d] p-5 flex flex-col">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200 dark:border-[#30363d]">
+        <h3 class="font-bold text-sm">Question Navigator</h3>
+        <button onclick="togglePaletteDrawer()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-[#0d1117]">✕</button>
+      </div>
+      <div id="mobile-palette-grid" class="grid grid-cols-6 gap-2 overflow-y-auto flex-1 content-start"></div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Modal (Replaces alert/confirm) -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeCustomModal()" class="absolute inset-0 bg-black/65 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-md p-6 rounded-2xl bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] shadow-2xl">
+      <h3 id="modal-title" class="text-lg font-bold mb-2">Confirm Action</h3>
+      <p id="modal-body" class="text-sm text-slate-600 dark:text-[#8b949e] mb-6">Are you sure?</p>
+      <div class="flex justify-end gap-2.5">
+        <button onclick="closeCustomModal()" class="px-4 py-2 rounded-xl text-sm font-medium border border-slate-200 dark:border-[#30363d] hover:bg-slate-100 dark:hover:bg-[#1f242c]">
+          Cancel
+        </button>
+        <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE VERBATIM 80-QUESTION DATASET (BOOTSTRAP 5.3 + CSS)
+    // =========================================================================
+    const QUESTIONS = [
+      // === MODULE 1: BOOTSTRAP 5.3 (40 QUESTIONS) ===
+      {
+        id: 1, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q1",
+        section: "Section A – Bootstrap Fundamentals and Installation",
+        question: "What is Bootstrap?",
+        options: {
+          A: "A programming language used for backend development",
+          B: "A frontend framework used to build responsive websites",
+          C: "A database management system",
+          D: "A JavaScript runtime environment"
+        },
+        correct: "B",
+        topic: "Frontend framework",
+        explanation: "Bootstrap is a popular open-source frontend CSS/JS framework for building responsive, mobile-first websites."
+      },
+      {
+        id: 2, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q2",
+        section: "Section A – Bootstrap Fundamentals and Installation",
+        question: "Which command is used to install Bootstrap using npm?",
+        options: {
+          A: "npm create bootstrap",
+          B: "npm install bootstrap",
+          C: "npm bootstrap install",
+          D: "install bootstrap npm"
+        },
+        correct: "B",
+        topic: "npm installation",
+        explanation: "Running `npm install bootstrap` downloads Bootstrap into your project's node_modules directory."
+      },
+      {
+        id: 3, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q3",
+        section: "Section A – Bootstrap Fundamentals and Installation",
+        question: "Which statement correctly imports Bootstrap CSS into a JavaScript file?",
+        options: {
+          A: "import 'bootstrap.css';",
+          B: "import 'bootstrap/dist/css/bootstrap.min.css';",
+          C: "include 'bootstrap.min.css';",
+          D: "require 'bootstrap.html';"
+        },
+        correct: "B",
+        topic: "CSS import path",
+        explanation: "In modern bundlers (like Vite or Webpack), compiled CSS is imported via `'bootstrap/dist/css/bootstrap.min.css'`."
+      },
+      {
+        id: 4, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q4",
+        section: "Section A – Bootstrap Fundamentals and Installation",
+        question: "Why is Bootstrap's JavaScript bundle useful?",
+        options: {
+          A: "It automatically creates HTML pages",
+          B: "It includes Popper, which is required by components such as dropdowns",
+          C: "It replaces HTML and CSS",
+          D: "It installs Node.js automatically"
+        },
+        correct: "B",
+        topic: "Popper and JavaScript components",
+        explanation: "`bootstrap.bundle.min.js` bundles Popper.js alongside Bootstrap's JS plugins for positioning dropdowns, tooltips, and popovers."
+      },
+      {
+        id: 5, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q5",
+        section: "Section B – Containers, Grid System and Breakpoints",
+        question: "How many columns does Bootstrap's default grid system contain?",
+        options: {
+          A: "6",
+          B: "10",
+          C: "12",
+          D: "16"
+        },
+        correct: "C",
+        topic: "12-column grid",
+        explanation: "Bootstrap's responsive flexbox grid divides each row into 12 equal logical columns."
+      },
+      {
+        id: 6, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q6",
+        section: "Section B – Containers, Grid System and Breakpoints",
+        question: "Which Bootstrap class makes an element occupy 100% of the available width at every screen size?",
+        options: {
+          A: "container",
+          B: "container-sm",
+          C: "container-fluid",
+          D: "container-md"
+        },
+        correct: "C",
+        topic: "Full-width container",
+        explanation: "`.container-fluid` always spans `width: 100%` across all viewport breakpoints."
+      },
+      {
+        id: 7, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q7",
+        section: "Section B – Containers, Grid System and Breakpoints",
+        question: "What is the minimum viewport width for the Bootstrap md breakpoint?",
+        options: {
+          A: "576px",
+          B: "768px",
+          C: "992px",
+          D: "1200px"
+        },
+        correct: "B",
+        topic: "768px breakpoint",
+        explanation: "Bootstrap breakpoints: sm ≥ 576px, md ≥ 768px, lg ≥ 992px, xl ≥ 1200px, xxl ≥ 1400px."
+      },
+      {
+        id: 8, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q8",
+        section: "Section B – Containers, Grid System and Breakpoints",
+        question: "What will be the width of this column at a viewport width of 1000px?",
+        code: `<div class="col-12 col-md-6 col-lg-4">\n  Product\n</div>`,
+        options: {
+          A: "100%",
+          B: "50%",
+          C: "Approximately 33.33%",
+          D: "25%"
+        },
+        correct: "C",
+        topic: "4 of 12 columns",
+        explanation: "At 1000px (≥ 992px), the `col-lg-4` class applies, occupying 4 out of 12 columns (33.33%)."
+      },
+      {
+        id: 9, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q9",
+        section: "Section B – Containers, Grid System and Breakpoints",
+        question: "What is the primary purpose of the row class in Bootstrap?",
+        options: {
+          A: "To create a button",
+          B: "To create a grid row containing columns",
+          C: "To add margin to an element",
+          D: "To create a navigation bar"
+        },
+        correct: "B",
+        topic: "Grid row",
+        explanation: "`.row` acts as a flex wrapper for `.col-*` elements and applies negative horizontal margins to offset column gutters."
+      },
+      {
+        id: 10, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q10",
+        section: "Section B – Containers, Grid System and Breakpoints",
+        question: "What happens when you use container-md?",
+        options: {
+          A: "The container is always 50% wide",
+          B: "The container is full width below md and gets a maximum width from md onwards",
+          C: "The container is hidden below md",
+          D: "The container works only at exactly 768px"
+        },
+        correct: "B",
+        topic: "Responsive container behavior",
+        explanation: "`.container-md` stays 100% wide below 768px and snaps to fixed max-widths at `md` (768px) and above."
+      },
+      {
+        id: 11, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q11",
+        section: "Section C – Spacing, Borders, Sizing and Display Utilities",
+        question: "What does the Bootstrap class mt-3 represent?",
+        options: {
+          A: "Margin on all sides",
+          B: "Margin at the top",
+          C: "Padding at the top",
+          D: "Margin at the bottom"
+        },
+        correct: "B",
+        topic: "Top margin",
+        explanation: "In Bootstrap spacing utilities, `m` = margin, `t` = top, and `3` = `1rem`."
+      },
+      {
+        id: 12, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q12",
+        section: "Section C – Spacing, Borders, Sizing and Display Utilities",
+        question: "Which class adds horizontal padding to an element?",
+        options: {
+          A: "py-3",
+          B: "px-3",
+          C: "mx-3",
+          D: "my-3"
+        },
+        correct: "B",
+        topic: "Horizontal padding",
+        explanation: "`p` stands for padding and `x` targets both left and right (`padding-left` and `padding-right`)."
+      },
+      {
+        id: 13, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q13",
+        section: "Section C – Spacing, Borders, Sizing and Display Utilities",
+        question: "What is the purpose of the mx-auto class?",
+        options: {
+          A: "Adds automatic padding",
+          B: "Adds automatic vertical margin",
+          C: "Applies automatic horizontal margins",
+          D: "Removes all margins"
+        },
+        correct: "C",
+        topic: "Automatic horizontal margins",
+        explanation: "`.mx-auto` sets `margin-left: auto; margin-right: auto;`, horizontally centering fixed-width block elements."
+      },
+      {
+        id: 14, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q14",
+        section: "Section C – Spacing, Borders, Sizing and Display Utilities",
+        question: "Which class gives an element a blue-colored border with a thickness of 2?",
+        options: {
+          A: "border-primary border-2",
+          B: "border-blue border-large",
+          C: "border-2 primary",
+          D: "border-color-blue border-width-2"
+        },
+        correct: "A",
+        topic: "Border color and thickness",
+        explanation: "Bootstrap combines theme color utilities (`border-primary`) with border width utilities (`border-2`)."
+      },
+      {
+        id: 15, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q15",
+        section: "Section C – Spacing, Borders, Sizing and Display Utilities",
+        question: "What does the class w-50 do?",
+        options: {
+          A: "Sets width to 50px",
+          B: "Sets width to 50% of the containing block",
+          C: "Sets height to 50%",
+          D: "Sets width to 50vw"
+        },
+        correct: "B",
+        topic: "50% width",
+        explanation: "Relative sizing utilities like `.w-50` apply percentage widths (`width: 50%`) relative to the parent."
+      },
+      {
+        id: 16, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q16",
+        section: "Section C – Spacing, Borders, Sizing and Display Utilities",
+        question: "When will the element be visible?",
+        code: `<div class="d-none d-md-block">\n  Welcome\n</div>`,
+        options: {
+          A: "Only on mobile screens",
+          B: "At all screen sizes",
+          C: "At md and larger screen sizes",
+          D: "Only below md"
+        },
+        correct: "C",
+        topic: "Visible at md and above",
+        explanation: "`d-none` hides the element on `xs` and `sm`, while `d-md-block` overrides it to `display: block` from `md` (768px) upward."
+      },
+      {
+        id: 17, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q17",
+        section: "Section C – Spacing, Borders, Sizing and Display Utilities",
+        question: "Which Bootstrap class makes an element use Flexbox?",
+        options: {
+          A: "d-block",
+          B: "d-flex",
+          C: "d-grid",
+          D: "d-inline"
+        },
+        correct: "B",
+        topic: "Flexbox",
+        explanation: "`.d-flex` applies `display: flex` to turn an element into a Flexbox container."
+      },
+      {
+        id: 18, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q18",
+        section: "Section C – Spacing, Borders, Sizing and Display Utilities",
+        question: "Which combination places two elements at opposite ends of a flex container and vertically centers them?",
+        options: {
+          A: "d-flex justify-content-center align-items-start",
+          B: "d-flex justify-content-between align-items-center",
+          C: "d-block justify-content-between align-items-center",
+          D: "d-flex text-center"
+        },
+        correct: "B",
+        topic: "Flex alignment",
+        explanation: "`justify-content-between` pushes items to opposite ends along the main axis, and `align-items-center` centers them vertically."
+      },
+      {
+        id: 19, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q19",
+        section: "Section D – Text Utilities",
+        question: "Which class centers text only at the md breakpoint and above?",
+        options: {
+          A: "text-center-md",
+          B: "text-md-center",
+          C: "md-text-center",
+          D: "text-center"
+        },
+        correct: "B",
+        topic: "Responsive text alignment",
+        explanation: "Responsive text alignment follows the pattern `text-{breakpoint}-{alignment}`, i.e., `text-md-center`."
+      },
+      {
+        id: 20, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q20",
+        section: "Section D – Text Utilities",
+        question: "Which class makes text bold in Bootstrap?",
+        options: {
+          A: "font-bold",
+          B: "text-bold",
+          C: "fw-bold",
+          D: "bold-text"
+        },
+        correct: "C",
+        topic: "Font weight bold",
+        explanation: "Bootstrap 5 uses `fw-*` (`fw-bold`) for font-weight utilities."
+      },
+      {
+        id: 21, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q21",
+        section: "Section D – Text Utilities",
+        question: "Which Bootstrap 5.3 class is recommended for secondary body text instead of the deprecated text-muted utility?",
+        options: {
+          A: "text-secondary-body",
+          B: "text-body-secondary",
+          C: "text-muted-secondary",
+          D: "text-light-muted"
+        },
+        correct: "B",
+        topic: "Modern secondary text utility",
+        explanation: "Bootstrap 5.3 introduced color-mode-aware `text-body-secondary` to replace `text-muted`."
+      },
+      {
+        id: 22, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q22",
+        section: "Section E – Forms and Input Groups",
+        question: "Which class is generally used to style a text input field in Bootstrap?",
+        options: {
+          A: "form-input",
+          B: "form-control",
+          C: "input-style",
+          D: "form-textbox"
+        },
+        correct: "B",
+        topic: "Input styling",
+        explanation: "Textual `<input>` and `<textarea>` elements use `.form-control` for consistent sizing, focus rings, and padding."
+      },
+      {
+        id: 23, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q23",
+        section: "Section E – Forms and Input Groups",
+        question: "Which class is used to style a dropdown <select> element?",
+        options: {
+          A: "form-control",
+          B: "dropdown-control",
+          C: "form-select",
+          D: "select-box"
+        },
+        correct: "C",
+        topic: "Select styling",
+        explanation: "Bootstrap 5 uses `.form-select` to style native `<select>` menus with custom appearance."
+      },
+      {
+        id: 24, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q24",
+        section: "Section E – Forms and Input Groups",
+        question: "What is the purpose of the input-group class?",
+        options: {
+          A: "To create a group of paragraphs",
+          B: "To combine an input field with text or a button",
+          C: "To create a responsive grid",
+          D: "To validate an entire webpage"
+        },
+        correct: "B",
+        topic: "Input with addon",
+        explanation: "`.input-group` seamlessly attaches prepended/appended text, icons, or buttons to form inputs."
+      },
+      {
+        id: 25, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q25",
+        section: "Section E – Forms and Input Groups",
+        question: "What will this code create?",
+        code: `<div class="input-group">\n  <span class="input-group-text">@</span>\n  <input type="text" class="form-control">\n</div>`,
+        options: {
+          A: "An input field with an @ symbol as an addon",
+          B: "A dropdown menu",
+          C: "A checkbox with an @ label",
+          D: "A navigation bar"
+        },
+        correct: "A",
+        topic: "Input group addon",
+        explanation: "`.input-group-text` renders the `@` symbol in a styled addon box directly attached to the left of the text input."
+      },
+      {
+        id: 26, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q26",
+        section: "Section F – Buttons, Alerts and Badges",
+        question: "Which class combination creates a red outlined button?",
+        options: {
+          A: "btn btn-danger",
+          B: "btn-outline-danger",
+          C: "button-outline-red",
+          D: "btn btn-red-outline"
+        },
+        correct: "B",
+        topic: "Outlined danger button",
+        explanation: "`btn-outline-danger` (paired with base `.btn`) gives a transparent button with a red (`danger`) border and text."
+      },
+      {
+        id: 27, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q27",
+        section: "Section F – Buttons, Alerts and Badges",
+        question: "Which HTML attribute should be used to make a button actually disabled?",
+        options: {
+          A: "readonly",
+          B: "inactive",
+          C: "disabled",
+          D: "hidden"
+        },
+        correct: "C",
+        topic: "HTML disabled attribute",
+        explanation: "Adding the boolean `disabled` attribute to `<button>` natively prevents clicks, focus, and form submission."
+      },
+      {
+        id: 28, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q28",
+        section: "Section F – Buttons, Alerts and Badges",
+        question: "Which Bootstrap class combination creates a dismissible success alert?",
+        options: {
+          A: "alert alert-success alert-dismissible",
+          B: "success alert close",
+          C: "alert-success dismiss",
+          D: "alert alert-close success"
+        },
+        correct: "A",
+        topic: "Dismissible success alert",
+        explanation: "Combining `.alert`, `.alert-success`, and `.alert-dismissible` styles a green alert box ready for a close button."
+      },
+      {
+        id: 29, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q29",
+        section: "Section F – Buttons, Alerts and Badges",
+        question: "Which Bootstrap class is used to create a badge with a danger-colored background?",
+        options: {
+          A: "badge-danger",
+          B: "text-bg-danger",
+          C: "badge-red",
+          D: "bg-badge-danger"
+        },
+        correct: "B",
+        topic: "Badge background utility",
+        explanation: "Bootstrap 5.2+ uses `text-bg-danger` (alongside `.badge`) to automatically set both background and contrasting foreground text color."
+      },
+      {
+        id: 30, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q30",
+        section: "Section G – Positioning and Cards",
+        question: "Which positioning class keeps an element fixed relative to the browser viewport?",
+        options: {
+          A: "position-static",
+          B: "position-relative",
+          C: "position-fixed",
+          D: "position-absolute"
+        },
+        correct: "C",
+        topic: "Fixed positioning",
+        explanation: "`.position-fixed` sets `position: fixed`, locking the element relative to the viewport even during scrolling."
+      },
+      {
+        id: 31, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q31",
+        section: "Section G – Positioning and Cards",
+        question: "What is the purpose of translate-middle when used with positioning utilities?",
+        options: {
+          A: "Moves an element to the top of the page",
+          B: "Shifts an element backward by half of its own width and height",
+          C: "Makes an element full width",
+          D: "Rotates an element by 180 degrees"
+        },
+        correct: "B",
+        topic: "Half-size translation",
+        explanation: "`.translate-middle` applies `transform: translate(-50%, -50%)`, centering an element around its anchor coordinates (like badges on corners)."
+      },
+      {
+        id: 32, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q32",
+        section: "Section G – Positioning and Cards",
+        question: "Which Bootstrap class is used for the main content section inside a card?",
+        options: {
+          A: "card-main",
+          B: "card-content",
+          C: "card-body",
+          D: "card-section"
+        },
+        correct: "C",
+        topic: "Card body",
+        explanation: "`.card-body` provides standard internal padding for text, titles, and links inside a `.card`."
+      },
+      {
+        id: 33, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q33",
+        section: "Section H – Bootstrap JavaScript Components",
+        question: "Which Bootstrap component is used to display multiple images or content slides in sequence?",
+        options: {
+          A: "Accordion",
+          B: "Carousel",
+          C: "Modal",
+          D: "Pagination"
+        },
+        correct: "B",
+        topic: "Carousel",
+        explanation: "The Carousel component cycles through slides of images or custom HTML content."
+      },
+      {
+        id: 34, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q34",
+        section: "Section H – Bootstrap JavaScript Components",
+        question: "What is the purpose of the active class in the first carousel item?",
+        options: {
+          A: "It hides the first slide",
+          B: "It identifies the initially visible slide",
+          C: "It disables carousel controls",
+          D: "It stops Bootstrap JavaScript"
+        },
+        correct: "B",
+        topic: "Initially visible slide",
+        explanation: "One `.carousel-item` must have the `.active` class on initial load so the carousel knows which slide to render first."
+      },
+      {
+        id: 35, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q35",
+        section: "Section H – Bootstrap JavaScript Components",
+        question: "Which Bootstrap attribute is used to open a modal through a button?",
+        options: {
+          A: 'data-bs-open="modal"',
+          B: 'data-toggle="modal"',
+          C: 'data-bs-toggle="modal"',
+          D: 'modal-open="true"'
+        },
+        correct: "C",
+        topic: "Modal trigger attribute",
+        explanation: "Bootstrap 5 namespaces all data attributes with `bs`, using `data-bs-toggle=\"modal\"` and `data-bs-target`."
+      },
+      {
+        id: 36, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q36",
+        section: "Section H – Bootstrap JavaScript Components",
+        question: "Which Bootstrap component is best suited for displaying frequently asked questions where users can expand and collapse answers?",
+        options: {
+          A: "Navbar",
+          B: "Accordion",
+          C: "Badge",
+          D: "Spinner"
+        },
+        correct: "B",
+        topic: "Accordion",
+        explanation: "An Accordion vertically stacks collapsible panels ideal for FAQs."
+      },
+      {
+        id: 37, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q37",
+        section: "Section H – Bootstrap JavaScript Components",
+        question: "What is the purpose of data-bs-parent in an accordion?",
+        options: {
+          A: "It changes the accordion background",
+          B: "It allows only one accordion section to remain open at a time",
+          C: "It creates a new accordion",
+          D: "It disables accordion animation"
+        },
+        correct: "B",
+        topic: "Single-open accordion behavior",
+        explanation: "Pointing `data-bs-parent` to the parent accordion ID automatically collapses other open items when a new item is expanded."
+      },
+      {
+        id: 38, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q38",
+        section: "Section H – Bootstrap JavaScript Components",
+        question: "Which Bootstrap component is commonly used to display a mobile navigation menu that expands when a button is clicked?",
+        options: {
+          A: "Progress bar",
+          B: "Navbar with collapse",
+          C: "Pagination",
+          D: "Breadcrumb"
+        },
+        correct: "B",
+        topic: "Collapsible navbar",
+        explanation: "Combining `.navbar-toggler` with `.collapse.navbar-collapse` creates a responsive hamburger drawer on smaller viewports."
+      },
+      {
+        id: 39, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q39",
+        section: "Section I – Tables, Progress and HTML Form Attributes",
+        question: "Which combination makes a Bootstrap table horizontally scrollable on smaller screens?",
+        options: {
+          A: "Add d-flex to the table",
+          B: "Wrap the table inside table-responsive",
+          C: "Add overflow-hidden to the table",
+          D: "Add w-50 to the table"
+        },
+        correct: "B",
+        topic: "Responsive table wrapper",
+        explanation: "Wrapping `<table class=\"table\">` in `<div class=\"table-responsive\">` enables horizontal scrolling on narrow screens."
+      },
+      {
+        id: 40, module: "bootstrap", moduleLabel: "Bootstrap 5.3", qNum: "Q40",
+        section: "Section I – Tables, Progress and HTML Form Attributes",
+        question: "Consider the following HTML. Which statement is correct?",
+        code: `<input type="text" value="Bootstrap" readonly>\n<input type="text" value="Frontend" disabled>`,
+        options: {
+          A: "Both fields can be edited",
+          B: "The readonly field is not submitted with the form",
+          C: "The disabled field is submitted with the form",
+          D: "The readonly field is generally submitted, but the disabled field is not"
+        },
+        correct: "D",
+        topic: "Readonly vs disabled",
+        explanation: "`readonly` inputs cannot be modified by the user but their values are still included in form submissions, whereas `disabled` inputs are excluded."
+      },
+
+      // === MODULE 2: CSS (40 QUESTIONS) ===
+      {
+        id: 41, module: "css", moduleLabel: "CSS", qNum: "Q1",
+        section: "Section A – CSS Fundamentals and Selectors",
+        question: "Which method is generally recommended for applying CSS across multiple HTML pages?",
+        options: {
+          A: "Inline CSS",
+          B: "Embedded CSS",
+          C: "External CSS",
+          D: "JavaScript CSS"
+        },
+        correct: "C",
+        topic: "External CSS",
+        explanation: "Linking an external `.css` stylesheet via `<link>` allows browser caching and consistent styling across multiple pages."
+      },
+      {
+        id: 42, module: "css", moduleLabel: "CSS", qNum: "Q2",
+        section: "Section A – CSS Fundamentals and Selectors",
+        question: "What is the correct MIME type for CSS?",
+        options: {
+          A: "text/html",
+          B: "text/css",
+          C: "application/css",
+          D: "style/css"
+        },
+        correct: "B",
+        topic: "MIME type",
+        explanation: "Web servers serve CSS files with the standard `text/css` MIME content type."
+      },
+      {
+        id: 43, module: "css", moduleLabel: "CSS", qNum: "Q3",
+        section: "Section A – CSS Fundamentals and Selectors",
+        question: "Which media type is used for styling a webpage specifically when it is printed?",
+        options: {
+          A: "screen",
+          B: "all",
+          C: "print",
+          D: "document"
+        },
+        correct: "C",
+        topic: "Media types",
+        explanation: "`@media print` (or `media=\"print\"`) applies print-specific rules when generating print previews or PDFs."
+      },
+      {
+        id: 44, module: "css", moduleLabel: "CSS", qNum: "Q4",
+        section: "Section A – CSS Fundamentals and Selectors",
+        question: "What is the primary purpose of CSS minification?",
+        options: {
+          A: "Increase font size",
+          B: "Reduce CSS file size",
+          C: "Add animations",
+          D: "Improve image resolution"
+        },
+        correct: "B",
+        topic: "Minification",
+        explanation: "Minification strips whitespace, comments, and redundant characters to shrink file size and speed up page loads."
+      },
+      {
+        id: 45, module: "css", moduleLabel: "CSS", qNum: "Q5",
+        section: "Section A – CSS Fundamentals and Selectors",
+        question: "What does CDN stand for?",
+        options: {
+          A: "Content Development Network",
+          B: "Computer Delivery Network",
+          C: "Content Delivery Network",
+          D: "Central Data Network"
+        },
+        correct: "C",
+        topic: "CDN",
+        explanation: "A Content Delivery Network distributes static assets (like CSS/JS libraries) across geographically distributed edge servers."
+      },
+      {
+        id: 46, module: "css", moduleLabel: "CSS", qNum: "Q6",
+        section: "Section A – CSS Fundamentals and Selectors",
+        question: "Which selector has the highest specificity among the following, assuming normal author CSS declarations?",
+        options: {
+          A: "p",
+          B: ".heading",
+          C: "#heading",
+          D: "*"
+        },
+        correct: "C",
+        topic: "Specificity",
+        explanation: "ID selectors (`#heading`, 1-0-0) outweigh class selectors (`.heading`, 0-1-0), type selectors (`p`, 0-0-1), and universal selectors (`*`, 0-0-0)."
+      },
+      {
+        id: 47, module: "css", moduleLabel: "CSS", qNum: "Q7",
+        section: "Section A – CSS Fundamentals and Selectors",
+        question: "What does CSSOM stand for?",
+        options: {
+          A: "CSS Object Model",
+          B: "Cascading Style Output Method",
+          C: "Computer Style Object Model",
+          D: "CSS Online Management"
+        },
+        correct: "A",
+        topic: "CSSOM",
+        explanation: "The CSS Object Model (CSSOM) is the browser's in-memory tree representation of parsed CSS rules combined with the DOM to build the render tree."
+      },
+      {
+        id: 48, module: "css", moduleLabel: "CSS", qNum: "Q8",
+        section: "Section A – CSS Fundamentals and Selectors",
+        question: "Which selector selects all elements having the class box?",
+        options: {
+          A: "#box",
+          B: ".box",
+          C: "box",
+          D: "*box"
+        },
+        correct: "B",
+        topic: "Class selector",
+        explanation: "A leading dot (`.box`) matches elements whose `class` attribute includes `box`."
+      },
+      {
+        id: 49, module: "css", moduleLabel: "CSS", qNum: "Q9",
+        section: "Section A – CSS Fundamentals and Selectors",
+        question: "What does the selector .parent > p select?",
+        options: {
+          A: "All paragraphs on the webpage",
+          B: "All descendant paragraphs inside .parent",
+          C: "Only direct child paragraphs of .parent",
+          D: "The first paragraph after .parent"
+        },
+        correct: "C",
+        topic: "Child combinator",
+        explanation: "The child combinator (`>`) targets only `<p>` elements that are immediate children of `.parent`."
+      },
+      {
+        id: 50, module: "css", moduleLabel: "CSS", qNum: "Q10",
+        section: "Section A – CSS Fundamentals and Selectors",
+        question: "Which selector selects the first paragraph immediately following an h2 element?",
+        options: {
+          A: "h2 p",
+          B: "h2 > p",
+          C: "h2 + p",
+          D: "h2 ~ p"
+        },
+        correct: "C",
+        topic: "Adjacent sibling",
+        explanation: "The adjacent sibling combinator (`+`) matches `<p>` only when it immediately follows `<h2>` at the same parent level."
+      },
+      {
+        id: 51, module: "css", moduleLabel: "CSS", qNum: "Q11",
+        section: "Section B – Attribute and Pseudo Selectors",
+        question: "Which attribute selector selects links whose href starts with https?",
+        options: {
+          A: 'a[href$="https"]',
+          B: 'a[href^="https"]',
+          C: 'a[href*="https"]',
+          D: 'a[href="https"]'
+        },
+        correct: "B",
+        topic: "Attribute selector",
+        explanation: "The prefix attribute operator `^=` matches values beginning with the specified substring (`https`)."
+      },
+      {
+        id: 52, module: "css", moduleLabel: "CSS", qNum: "Q12",
+        section: "Section B – Attribute and Pseudo Selectors",
+        question: "Which pseudo-class is used when a user moves the mouse pointer over an element?",
+        options: {
+          A: ":active",
+          B: ":visited",
+          C: ":hover",
+          D: ":focus"
+        },
+        correct: "C",
+        topic: "Hover",
+        explanation: "`:hover` activates while the user's pointing device hovers over an element."
+      },
+      {
+        id: 53, module: "css", moduleLabel: "CSS", qNum: "Q13",
+        section: "Section B – Attribute and Pseudo Selectors",
+        question: "Which pseudo-class selects a checkbox that has been selected?",
+        options: {
+          A: ":enabled",
+          B: ":checked",
+          C: ":selected",
+          D: ":focus"
+        },
+        correct: "B",
+        topic: "Checked",
+        explanation: "`:checked` targets radio buttons, checkboxes, and `<option>` elements that are toggled on."
+      },
+      {
+        id: 54, module: "css", moduleLabel: "CSS", qNum: "Q14",
+        section: "Section B – Attribute and Pseudo Selectors",
+        question: "What does p:nth-child(2) select?",
+        options: {
+          A: "Every second paragraph",
+          B: "The second paragraph among paragraphs only",
+          C: "A paragraph that is the second child of its parent",
+          D: "The last paragraph"
+        },
+        correct: "C",
+        topic: "nth-child",
+        explanation: "`p:nth-child(2)` matches an element only if it is both a `<p>` AND the 2nd child overall of its parent."
+      },
+      {
+        id: 55, module: "css", moduleLabel: "CSS", qNum: "Q15",
+        section: "Section B – Attribute and Pseudo Selectors",
+        question: "Which pseudo-class selects the second element of a particular tag type among its siblings?",
+        options: {
+          A: ":nth-child(2)",
+          B: ":nth-of-type(2)",
+          C: ":last-child",
+          D: ":first-of-type"
+        },
+        correct: "B",
+        topic: "nth-of-type",
+        explanation: "`:nth-of-type(2)` counts only siblings matching the same element tag name."
+      },
+      {
+        id: 56, module: "css", moduleLabel: "CSS", qNum: "Q16",
+        section: "Section B – Attribute and Pseudo Selectors",
+        question: "Which pseudo-element is used to insert generated content before an element's content?",
+        options: {
+          A: ":before",
+          B: "::after",
+          C: "::before",
+          D: ":first-child"
+        },
+        correct: "C",
+        topic: "Pseudo-elements",
+        explanation: "CSS3 uses double-colon syntax `::before` (with the `content` property) to prepend virtual content."
+      },
+      {
+        id: 57, module: "css", moduleLabel: "CSS", qNum: "Q17",
+        section: "Section B – Attribute and Pseudo Selectors",
+        question: "Which pseudo-class selects the root HTML element and is commonly used to declare CSS variables?",
+        options: {
+          A: ":root",
+          B: ":html",
+          C: "::root",
+          D: ":parent"
+        },
+        correct: "A",
+        topic: "Root selector",
+        explanation: "`:root` matches `<html>` with higher specificity than `html` and is standard for defining global `--custom-properties`."
+      },
+      {
+        id: 58, module: "css", moduleLabel: "CSS", qNum: "Q18",
+        section: "Section B – Attribute and Pseudo Selectors",
+        question: "Which CSS pseudo-class targets elements based on their language?",
+        options: {
+          A: ":language()",
+          B: ":lang()",
+          C: "::lang()",
+          D: ":text()"
+        },
+        correct: "B",
+        topic: "Language selector",
+        explanation: "`:lang(en)` matches elements determined to be in the specified language via the HTML `lang` attribute."
+      },
+      {
+        id: 59, module: "css", moduleLabel: "CSS", qNum: "Q19",
+        section: "Section C – Colors, Units and Typography",
+        question: "What is the correct six-digit hexadecimal code for pure red?",
+        options: {
+          A: "#00FF00",
+          B: "#0000FF",
+          C: "#FF0000",
+          D: "#FFFFFF"
+        },
+        correct: "C",
+        topic: "Hex color",
+        explanation: "In `#RRGGBB`, `FF` sets red to maximum (255) while green and blue are `00`."
+      },
+      {
+        id: 60, module: "css", moduleLabel: "CSS", qNum: "Q20",
+        section: "Section C – Colors, Units and Typography",
+        question: "In rgba(255, 0, 0, 0.5), what does the last value represent?",
+        options: {
+          A: "Red intensity",
+          B: "Transparency/alpha",
+          C: "Font size",
+          D: "Color brightness"
+        },
+        correct: "B",
+        topic: "RGBA",
+        explanation: "The fourth channel (`0.5`) is the alpha opacity from `0` (transparent) to `1` (opaque)."
+      },
+      {
+        id: 61, module: "css", moduleLabel: "CSS", qNum: "Q21",
+        section: "Section C – Colors, Units and Typography",
+        question: "Which CSS function creates a gradual transition between colors in a straight line?",
+        options: {
+          A: "radial-gradient()",
+          B: "linear-gradient()",
+          C: "color-gradient()",
+          D: "transition-gradient()"
+        },
+        correct: "B",
+        topic: "Linear gradient",
+        explanation: "`linear-gradient()` blends two or more color stops along a straight axis."
+      },
+      {
+        id: 62, module: "css", moduleLabel: "CSS", qNum: "Q22",
+        section: "Section C – Colors, Units and Typography",
+        question: "Which CSS unit is relative to the root element's font size?",
+        options: {
+          A: "em",
+          B: "px",
+          C: "rem",
+          D: "vh"
+        },
+        correct: "C",
+        topic: "rem",
+        explanation: "`rem` ('root em') scales strictly relative to the `<html>` element's `font-size`."
+      },
+      {
+        id: 63, module: "css", moduleLabel: "CSS", qNum: "Q23",
+        section: "Section C – Colors, Units and Typography",
+        question: "If the root font size is 16px, what is the computed font size of an element using font-size: 2rem?",
+        options: {
+          A: "16px",
+          B: "24px",
+          C: "32px",
+          D: "64px"
+        },
+        correct: "C",
+        topic: "Relative units",
+        explanation: "`2rem` = `2 × 16px` = `32px`."
+      },
+      {
+        id: 64, module: "css", moduleLabel: "CSS", qNum: "Q24",
+        section: "Section C – Colors, Units and Typography",
+        question: "Which property controls the spacing between lines of text?",
+        options: {
+          A: "letter-spacing",
+          B: "word-spacing",
+          C: "line-height",
+          D: "text-indent"
+        },
+        correct: "C",
+        topic: "Typography",
+        explanation: "`line-height` defines the vertical distance (leading) between consecutive baselines of text."
+      },
+      {
+        id: 65, module: "css", moduleLabel: "CSS", qNum: "Q25",
+        section: "Section D – Box Model, Positioning and Display",
+        question: "Which is the correct order of the CSS box model from outside to inside?",
+        options: {
+          A: "Content → Padding → Border → Margin",
+          B: "Margin → Border → Padding → Content",
+          C: "Border → Margin → Content → Padding",
+          D: "Padding → Content → Margin → Border"
+        },
+        correct: "B",
+        topic: "Box model",
+        explanation: "Moving inward from the outer edge: Margin surrounds Border, which surrounds Padding, which wraps Content."
+      },
+      {
+        id: 66, module: "css", moduleLabel: "CSS", qNum: "Q26",
+        section: "Section D – Box Model, Positioning and Display",
+        question: "An element has width: 300px, padding: 20px on both sides and border: 5px on both sides. What is its total width with the default content-box sizing?",
+        options: {
+          A: "300px",
+          B: "320px",
+          C: "340px",
+          D: "350px"
+        },
+        correct: "D",
+        topic: "Box calculation",
+        explanation: "Under `content-box`: `300px (width) + 20px + 20px (left/right padding) + 5px + 5px (left/right border) = 350px`."
+      },
+      {
+        id: 67, module: "css", moduleLabel: "CSS", qNum: "Q27",
+        section: "Section D – Box Model, Positioning and Display",
+        question: "Which property ensures that an element's declared width includes its padding and border?",
+        options: {
+          A: "box-sizing: content-box",
+          B: "box-sizing: border-box",
+          C: "display: block",
+          D: "position: relative"
+        },
+        correct: "B",
+        topic: "Box sizing",
+        explanation: "`box-sizing: border-box` absorbs padding and border inside the specified `width` and `height`."
+      },
+      {
+        id: 68, module: "css", moduleLabel: "CSS", qNum: "Q28",
+        section: "Section D – Box Model, Positioning and Display",
+        question: "Which positioning method removes an element from normal document flow and positions it relative to its nearest positioned ancestor?",
+        options: {
+          A: "Static",
+          B: "Relative",
+          C: "Absolute",
+          D: "Sticky"
+        },
+        correct: "C",
+        topic: "Positioning",
+        explanation: "`position: absolute` takes the element out of flow and anchors it to the nearest ancestor with `position` other than `static`."
+      },
+      {
+        id: 69, module: "css", moduleLabel: "CSS", qNum: "Q29",
+        section: "Section D – Box Model, Positioning and Display",
+        question: "Which CSS property controls the stacking order of overlapping elements?",
+        options: {
+          A: "display",
+          B: "z-index",
+          C: "opacity",
+          D: "overflow"
+        },
+        correct: "B",
+        topic: "Z-index",
+        explanation: "`z-index` specifies the z-axis stack level for positioned elements or flex/grid items."
+      },
+      {
+        id: 70, module: "css", moduleLabel: "CSS", qNum: "Q30",
+        section: "Section D – Box Model, Positioning and Display",
+        question: "What is the difference between display: none and visibility: hidden?",
+        options: {
+          A: "Both remove the element and its space",
+          B: "display: none removes layout space, while visibility: hidden preserves it",
+          C: "visibility: hidden removes layout space",
+          D: "Both keep the element visible"
+        },
+        correct: "B",
+        topic: "Visibility",
+        explanation: "`display: none` removes the element completely from layout flow, whereas `visibility: hidden` hides it visually while keeping its box space."
+      },
+      {
+        id: 71, module: "css", moduleLabel: "CSS", qNum: "Q31",
+        section: "Section E – Flexbox and CSS Grid",
+        question: "Which CSS property converts an element into a flex container?",
+        options: {
+          A: "display: block",
+          B: "display: grid",
+          C: "display: flex",
+          D: "position: flex"
+        },
+        correct: "C",
+        topic: "Flexbox",
+        explanation: "Setting `display: flex` establishes a flex formatting context for direct children."
+      },
+      {
+        id: 72, module: "css", moduleLabel: "CSS", qNum: "Q32",
+        section: "Section E – Flexbox and CSS Grid",
+        question: "Which Flexbox property aligns items along the main axis?",
+        options: {
+          A: "align-items",
+          B: "justify-content",
+          C: "align-content",
+          D: "flex-wrap"
+        },
+        correct: "B",
+        topic: "Justify-content",
+        explanation: "`justify-content` distributes space and aligns flex items along the primary (main) axis."
+      },
+      {
+        id: 73, module: "css", moduleLabel: "CSS", qNum: "Q33",
+        section: "Section E – Flexbox and CSS Grid",
+        question: "Which Flexbox property aligns items along the cross axis?",
+        options: {
+          A: "justify-content",
+          B: "flex-direction",
+          C: "align-items",
+          D: "flex-grow"
+        },
+        correct: "C",
+        topic: "Align-items",
+        explanation: "`align-items` controls alignment perpendicular to the main axis (the cross axis)."
+      },
+      {
+        id: 74, module: "css", moduleLabel: "CSS", qNum: "Q34",
+        section: "Section E – Flexbox and CSS Grid",
+        question: "What does flex-wrap: wrap do?",
+        options: {
+          A: "Forces all items into one row",
+          B: "Allows items to move to the next line",
+          C: "Reverses the item order",
+          D: "Hides overflowing items"
+        },
+        correct: "B",
+        topic: "Flex-wrap",
+        explanation: "`flex-wrap: wrap` permits flex items to wrap onto multiple lines when container space runs out."
+      },
+      {
+        id: 75, module: "css", moduleLabel: "CSS", qNum: "Q35",
+        section: "Section E – Flexbox and CSS Grid",
+        question: "Which CSS property defines the number and size of columns in CSS Grid?",
+        options: {
+          A: "grid-template-columns",
+          B: "grid-column-gap",
+          C: "grid-auto-flow",
+          D: "grid-template-rows"
+        },
+        correct: "A",
+        topic: "Grid",
+        explanation: "`grid-template-columns` explicitly declares the track sizing list for grid columns."
+      },
+      {
+        id: 76, module: "css", moduleLabel: "CSS", qNum: "Q36",
+        section: "Section E – Flexbox and CSS Grid",
+        question: "What does grid-column: 1 / 3 mean?",
+        options: {
+          A: "The item occupies three complete columns",
+          B: "The item spans two column tracks, between grid lines 1 and 3",
+          C: "The item starts in row 1",
+          D: "The item occupies only column 3"
+        },
+        correct: "B",
+        topic: "Grid placement",
+        explanation: "Grid line numbers bound tracks: starting at line 1 and ending at line 3 spans column tracks 1 and 2 (two columns)."
+      },
+      {
+        id: 77, module: "css", moduleLabel: "CSS", qNum: "Q37",
+        section: "Section E – Flexbox and CSS Grid",
+        question: "Which CSS function is commonly used to create a responsive grid with a minimum column width of 200px?",
+        options: {
+          A: "repeat(auto-fit, minmax(200px, 1fr))",
+          B: "repeat(fixed, 200px)",
+          C: "grid(200px, auto)",
+          D: "minmax(auto-fit, 200px)"
+        },
+        correct: "A",
+        topic: "Responsive Grid",
+        explanation: "`repeat(auto-fit, minmax(200px, 1fr))` automatically wraps columns while ensuring each stays at least 200px wide."
+      },
+      {
+        id: 78, module: "css", moduleLabel: "CSS", qNum: "Q38",
+        section: "Section F – Responsive Design, Effects and Animation",
+        question: "Which media query applies styles when the viewport width is 768px or wider?",
+        options: {
+          A: "@media (max-width: 768px)",
+          B: "@media (min-width: 768px)",
+          C: "@media (width: 768px)",
+          D: "@media (height: 768px)"
+        },
+        correct: "B",
+        topic: "Media queries",
+        explanation: "`min-width: 768px` sets a lower threshold, applying styles to viewports ≥ 768px."
+      },
+      {
+        id: 79, module: "css", moduleLabel: "CSS", qNum: "Q39",
+        section: "Section F – Responsive Design, Effects and Animation",
+        question: "Which CSS property creates a smooth transition when an element changes its background color on hover?",
+        options: {
+          A: "animation",
+          B: "transform",
+          C: "transition",
+          D: "filter"
+        },
+        correct: "C",
+        topic: "Transitions",
+        explanation: "`transition` smoothly interpolates property value changes (such as `background-color`) over a given duration."
+      },
+      {
+        id: 80, module: "css", moduleLabel: "CSS", qNum: "Q40",
+        section: "Section F – Responsive Design, Effects and Animation",
+        question: "Which CSS rule defines animation stages such as 0%, 50% and 100%?",
+        options: {
+          A: "@media",
+          B: "@import",
+          C: "@keyframes",
+          D: "@font-face"
+        },
+        correct: "C",
+        topic: "Keyframes",
+        explanation: "`@keyframes` defines named animation sequences using percentage stops (`0%`, `50%`, `100%`) or `from`/`to`."
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'ct2_practice_hub_v1';
+
+    let state = {
+      theme: 'dark',
+      studyMode: 'practice', // 'practice' | 'exam'
+      deck: 'all',           // 'all' | 'bootstrap' | 'css' | 'mistakes' | 'bookmarks'
+      sectionFilter: 'all',
+      shuffle: false,
+      currentIndex: 0,
+      filteredIds: QUESTIONS.map(q => q.id),
+
+      // Persistent Practice Data
+      answers: {},           // { [qId]: 'A' | 'B' | 'C' | 'D' }
+      mistakes: [],          // array of qIds ever answered wrong (removed when fixed)
+      bookmarks: [],         // array of bookmarked qIds
+      streak: 0,
+      bestStreak: 0,
+
+      // Mock Exam State
+      examConfig: {
+        paper: 'all',        // 'all' | 'bootstrap' | 'css'
+        useTimer: true,
+        shuffle: false
+      },
+      examActive: false,
+      examSubmitted: false,
+      examAnswers: {},       // { [qId]: 'A' | 'B' | 'C' | 'D' }
+      examQuestions: [],     // array of qIds
+      examSecondsLeft: 2400, // 40 minutes
+      examDurationUsed: 0,
+      examReviewFilter: 'all'
+    };
+
+    let timerInterval = null;
+    let modalConfirmCallback = null;
+
+    // =========================================================================
+    // 3. INITIALIZATION & PERSISTENCE
+    // =========================================================================
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.theme = parsed.theme || 'dark';
+          state.answers = parsed.answers || {};
+          state.mistakes = parsed.mistakes || [];
+          state.bookmarks = parsed.bookmarks || [];
+          state.streak = parsed.streak || 0;
+          state.bestStreak = parsed.bestStreak || 0;
+        }
+      } catch (e) {
+        console.warn('Could not read localStorage:', e);
+      }
+      applyTheme();
+      rebuildFilteredDeck();
+      renderAll();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: state.theme,
+          answers: state.answers,
+          mistakes: state.mistakes,
+          bookmarks: state.bookmarks,
+          streak: state.streak,
+          bestStreak: state.bestStreak
+        }));
+      } catch (e) {
+        console.warn('Could not save localStorage:', e);
+      }
+    }
+
+    function applyTheme() {
+      const htmlEl = document.documentElement;
+      if (state.theme === 'dark') {
+        htmlEl.classList.add('dark');
+      } else {
+        htmlEl.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    }
+
+    // =========================================================================
+    // 4. DECK FILTERING, SHUFFLING & SECTION DROPDOWN
+    // =========================================================================
+    function populateSectionDropdown() {
+      const select = document.getElementById('section-filter');
+      let pool = QUESTIONS;
+      if (state.deck === 'bootstrap') pool = QUESTIONS.filter(q => q.module === 'bootstrap');
+      if (state.deck === 'css') pool = QUESTIONS.filter(q => q.module === 'css');
+
+      const sections = [...new Set(pool.map(q => q.section))];
+      select.innerHTML = `<option value="all">All Sections (${sections.length})</option>`;
+      sections.forEach(sec => {
+        const opt = document.createElement('option');
+        opt.value = sec;
+        opt.textContent = sec;
+        if (state.sectionFilter === sec) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function rebuildFilteredDeck(preserveCurrentId = false) {
+      const prevQId = state.filteredIds[state.currentIndex];
+
+      let list = [...QUESTIONS];
+      if (state.deck === 'bootstrap') {
+        list = list.filter(q => q.module === 'bootstrap');
+      } else if (state.deck === 'css') {
+        list = list.filter(q => q.module === 'css');
+      } else if (state.deck === 'mistakes') {
+        list = list.filter(q => state.mistakes.includes(q.id));
+      } else if (state.deck === 'bookmarks') {
+        list = list.filter(q => state.bookmarks.includes(q.id));
+      }
+
+      if (state.sectionFilter !== 'all') {
+        list = list.filter(q => q.section === state.sectionFilter);
+      }
+
+      let ids = list.map(q => q.id);
+
+      if (state.shuffle) {
+        for (let i = ids.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [ids[i], ids[j]] = [ids[j], ids[i]];
+        }
+      }
+
+      state.filteredIds = ids;
+
+      if (preserveCurrentId && prevQId && ids.includes(prevQId)) {
+        state.currentIndex = ids.indexOf(prevQId);
+      } else {
+        state.currentIndex = 0;
+      }
+    }
+
+    function setDeck(deckName) {
+      state.deck = deckName;
+      state.sectionFilter = 'all';
+      populateSectionDropdown();
+      rebuildFilteredDeck();
+      renderAll();
+    }
+
+    function setSectionFilter(sec) {
+      state.sectionFilter = sec;
+      rebuildFilteredDeck();
+      renderAll();
+    }
+
+    function toggleShuffle() {
+      state.shuffle = !state.shuffle;
+      document.getElementById('shuffle-label').textContent = state.shuffle ? 'Shuffle: On' : 'Shuffle: Off';
+      const btn = document.getElementById('btn-shuffle');
+      if (state.shuffle) {
+        btn.classList.add('border-indigo-500', 'text-indigo-600', 'dark:text-indigo-400');
+      } else {
+        btn.classList.remove('border-indigo-500', 'text-indigo-600', 'dark:text-indigo-400');
+      }
+      rebuildFilteredDeck();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 5. STUDY MODE SWITCHER (PRACTICE VS MOCK EXAM)
+    // =========================================================================
+    function setStudyMode(mode) {
+      state.studyMode = mode;
+      stopExamTimer();
+
+      const btnPrac = document.getElementById('btn-mode-practice');
+      const btnExam = document.getElementById('btn-mode-exam');
+
+      if (mode === 'practice') {
+        btnPrac.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-indigo-600 text-white shadow-sm';
+        btnExam.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-[#8b949e] hover:text-slate-900 dark:hover:text-white';
+        state.examActive = false;
+        state.examSubmitted = false;
+        rebuildFilteredDeck();
+      } else {
+        btnExam.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-indigo-600 text-white shadow-sm';
+        btnPrac.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-[#8b949e] hover:text-slate-900 dark:hover:text-white';
+        state.examActive = false;
+        state.examSubmitted = false;
+      }
+      renderAll();
+    }
+
+    // =========================================================================
+    // 6. MOCK EXAM ENGINE
+    // =========================================================================
+    function selectExamPaper(paper) {
+      state.examConfig.paper = paper;
+      document.querySelectorAll('.exam-paper-btn').forEach(btn => {
+        if (btn.dataset.paper === paper) {
+          btn.className = 'exam-paper-btn p-3.5 rounded-xl border-2 border-indigo-500 bg-indigo-500/10 text-left transition-all';
+        } else {
+          btn.className = 'exam-paper-btn p-3.5 rounded-xl border border-slate-200 dark:border-[#30363d] hover:border-indigo-500/50 text-left transition-all';
+        }
+      });
+    }
+
+    function startMockExam() {
+      const useTimer = document.getElementById('exam-timer-toggle').checked;
+      const doShuffle = document.getElementById('exam-shuffle-toggle').checked;
+
+      state.examConfig.useTimer = useTimer;
+      state.examConfig.shuffle = doShuffle;
+
+      let pool = [...QUESTIONS];
+      if (state.examConfig.paper === 'bootstrap') pool = pool.filter(q => q.module === 'bootstrap');
+      if (state.examConfig.paper === 'css') pool = pool.filter(q => q.module === 'css');
+
+      let ids = pool.map(q => q.id);
+      if (doShuffle) {
+        for (let i = ids.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [ids[i], ids[j]] = [ids[j], ids[i]];
+        }
+      }
+
+      state.examQuestions = ids;
+      state.examAnswers = {};
+      state.examActive = true;
+      state.examSubmitted = false;
+      state.currentIndex = 0;
+      state.examSecondsLeft = ids.length === 80 ? 40 * 60 : 25 * 60;
+      state.examDurationUsed = 0;
+
+      document.getElementById('exam-scope-badge').textContent = `${ids.length} Questions`;
+      const timerBox = document.getElementById('exam-timer-box');
+      if (useTimer) {
+        timerBox.classList.remove('hidden');
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+          state.examSecondsLeft--;
+          state.examDurationUsed++;
+          updateTimerDisplay();
+          if (state.examSecondsLeft <= 0) {
+            submitMockExam();
+          }
+        }, 1000);
+      } else {
+        timerBox.classList.add('hidden');
+        timerInterval = setInterval(() => {
+          state.examDurationUsed++;
+        }, 1000);
+      }
+
+      renderAll();
+    }
+
+    function stopExamTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, state.examSecondsLeft) / 60);
+      const secs = Math.max(0, state.examSecondsLeft) % 60;
+      const timerBox = document.getElementById('exam-timer-box');
+      timerBox.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (state.examSecondsLeft <= 120) {
+        timerBox.classList.add('text-rose-500', 'border-rose-500/50');
+        timerBox.classList.remove('dark:text-emerald-400');
+      } else {
+        timerBox.classList.remove('text-rose-500', 'border-rose-500/50');
+        timerBox.classList.add('dark:text-emerald-400');
+      }
+    }
+
+    function openSubmitExamModal() {
+      const answeredCount = Object.keys(state.examAnswers).length;
+      const total = state.examQuestions.length;
+      const unanswered = total - answeredCount;
+      showCustomModal(
+        'Submit CT-2 Mock Exam?',
+        unanswered > 0
+          ? `You have answered ${answeredCount} of ${total} questions (${unanswered} unanswered). Are you ready to submit and view your scorecard?`
+          : `All ${total} questions answered! Ready to submit your exam and grade your responses?`,
+        submitMockExam
+      );
+    }
+
+    function submitMockExam() {
+      stopExamTimer();
+      state.examActive = false;
+      state.examSubmitted = true;
+      state.examReviewFilter = 'all';
+      renderAll();
+    }
+
+    // =========================================================================
+    // 7. QUESTION INTERACTION (ANSWER SELECTION, RETRY, BOOKMARK, NAV)
+    // =========================================================================
+    function getActiveQuestionList() {
+      if (state.studyMode === 'exam' && state.examActive) {
+        return state.examQuestions;
+      }
+      return state.filteredIds;
+    }
+
+    function getCurrentQuestion() {
+      const ids = getActiveQuestionList();
+      if (!ids.length) return null;
+      const qId = ids[state.currentIndex];
+      return QUESTIONS.find(q => q.id === qId) || null;
+    }
+
+    function selectOption(letter) {
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      if (state.studyMode === 'exam' && state.examActive) {
+        state.examAnswers[q.id] = letter;
+        renderQuestionCard();
+        renderPalette();
+        return;
+      }
+
+      // Instant Practice Mode: lock answer once picked (unless Retry clicked)
+      if (state.answers[q.id]) return;
+
+      state.answers[q.id] = letter;
+      const isCorrect = letter === q.correct;
+
+      if (isCorrect) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.mistakes = state.mistakes.filter(id => id !== q.id);
+      } else {
+        state.streak = 0;
+        if (!state.mistakes.includes(q.id)) {
+          state.mistakes.push(q.id);
+        }
+      }
+
+      saveState();
+      renderStatsAndBadges();
+      renderQuestionCard();
+      renderPalette();
+    }
+
+    function retryCurrentQuestion() {
+      const q = getCurrentQuestion();
+      if (!q || state.studyMode !== 'practice') return;
+      delete state.answers[q.id];
+      saveState();
+      renderStatsAndBadges();
+      renderQuestionCard();
+      renderPalette();
+    }
+
+    function toggleBookmarkCurrent() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+      if (state.bookmarks.includes(q.id)) {
+        state.bookmarks = state.bookmarks.filter(id => id !== q.id);
+      } else {
+        state.bookmarks.push(q.id);
+      }
+      saveState();
+      renderStatsAndBadges();
+      renderQuestionCard();
+      renderPalette();
+    }
+
+    function jumpToIndex(idx) {
+      const ids = getActiveQuestionList();
+      if (idx >= 0 && idx < ids.length) {
+        state.currentIndex = idx;
+        renderQuestionCard();
+        renderPalette();
+      }
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestionCard();
+        renderPalette();
+      }
+    }
+
+    function nextQuestion() {
+      const ids = getActiveQuestionList();
+      if (state.currentIndex < ids.length - 1) {
+        state.currentIndex++;
+        renderQuestionCard();
+        renderPalette();
+      }
+    }
+
+    // =========================================================================
+    // 8. FORMATTING HELPERS (INLINE CODE & ESCAPING)
+    // =========================================================================
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatInlineCode(text) {
+      const escaped = escapeHtml(text);
+      return escaped.replace(/`([^`]+)`/g, '<code class="code-inline">$1</code>');
+    }
+
+    // =========================================================================
+    // 9. RENDERING ENGINE
+    // =========================================================================
+    function renderAll() {
+      const pracControls = document.getElementById('practice-controls-bar');
+      const examBanner = document.getElementById('exam-banner');
+      const examSetup = document.getElementById('exam-setup-view');
+      const examResult = document.getElementById('exam-result-view');
+      const workspace = document.getElementById('workspace-grid');
+
+      // Hide all main views first
+      pracControls.classList.add('hidden');
+      examBanner.classList.add('hidden');
+      examSetup.classList.add('hidden');
+      examResult.classList.add('hidden');
+      workspace.classList.add('hidden');
+
+      if (state.studyMode === 'practice') {
+        pracControls.classList.remove('hidden');
+        workspace.classList.remove('hidden');
+        populateSectionDropdown();
+        renderStatsAndBadges();
+        renderQuestionCard();
+        renderPalette();
+      } else {
+        // Mock Exam Mode
+        if (!state.examActive && !state.examSubmitted) {
+          examSetup.classList.remove('hidden');
+        } else if (state.examActive) {
+          examBanner.classList.remove('hidden');
+          workspace.classList.remove('hidden');
+          renderQuestionCard();
+          renderPalette();
+        } else if (state.examSubmitted) {
+          examResult.classList.remove('hidden');
+          renderExamScorecard();
+        }
+      }
+    }
+
+    function renderStatsAndBadges() {
+      // Deck tab active styling
+      document.querySelectorAll('.deck-tab').forEach(tab => {
+        const isActive = tab.dataset.deck === state.deck;
+        if (isActive) {
+          tab.className = 'deck-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm';
+        } else {
+          let extraColor = 'text-slate-700 dark:text-[#c9d1d9]';
+          if (tab.dataset.deck === 'mistakes') extraColor = 'text-rose-600 dark:text-rose-400';
+          if (tab.dataset.deck === 'bookmarks') extraColor = 'text-amber-600 dark:text-amber-400';
+          tab.className = `deck-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] ${extraColor} hover:border-indigo-500`;
+        }
+      });
+
+      document.getElementById('badge-mistakes').textContent = state.mistakes.length;
+      document.getElementById('badge-bookmarks').textContent = state.bookmarks.length;
+
+      const answeredIds = Object.keys(state.answers).map(Number);
+      const totalSolved = answeredIds.length;
+      const correctCount = answeredIds.filter(id => {
+        const q = QUESTIONS.find(item => item.id === id);
+        return q && state.answers[id] === q.correct;
+      }).length;
+      const accuracy = totalSolved > 0 ? Math.round((correctCount / totalSolved) * 100) : 0;
+
+      document.getElementById('stat-solved').textContent = `${totalSolved} / 80`;
+      document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('stat-streak').textContent = `${state.streak} 🔥`;
+      document.getElementById('stat-best-streak').textContent = `${state.bestStreak}`;
+    }
+
+    function renderQuestionCard() {
+      const ids = getActiveQuestionList();
+      const emptyState = document.getElementById('empty-deck-state');
+      const card = document.getElementById('question-card');
+
+      if (!ids.length) {
+        emptyState.classList.remove('hidden');
+        card.classList.add('hidden');
+        if (state.deck === 'mistakes') {
+          document.getElementById('empty-title').textContent = 'Zero Mistakes Recorded!';
+          document.getElementById('empty-desc').textContent = 'Great job! Any question you miss during practice will automatically appear here for targeted revision.';
+        } else if (state.deck === 'bookmarks') {
+          document.getElementById('empty-title').textContent = 'No Bookmarked Questions Yet';
+          document.getElementById('empty-desc').textContent = 'Click the Bookmark button (or press F) on tricky questions to save them to this list.';
+        } else {
+          document.getElementById('empty-title').textContent = 'No Questions Match Filter';
+          document.getElementById('empty-desc').textContent = 'Try switching back to All Sections or All Questions.';
+        }
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      card.classList.remove('hidden');
+
+      const q = getCurrentQuestion();
+      const isExam = state.studyMode === 'exam' && state.examActive;
+      const userAnswer = isExam ? state.examAnswers[q.id] : state.answers[q.id];
+      const isBookmarked = state.bookmarks.includes(q.id);
+
+      // Header Meta
+      document.getElementById('q-counter').textContent = `Question ${state.currentIndex + 1} of ${ids.length} (${q.module === 'bootstrap' ? 'BS' : 'CSS'} ${q.qNum})`;
+      const modBadge = document.getElementById('q-module-badge');
+      modBadge.textContent = q.moduleLabel;
+      modBadge.className = q.module === 'bootstrap'
+        ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-violet-500/15 text-violet-700 dark:text-violet-300'
+        : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-500/15 text-sky-700 dark:text-sky-300';
+
+      document.getElementById('q-section-badge').textContent = q.section;
+
+      // Bookmark Button
+      const bmBtn = document.getElementById('btn-bookmark');
+      const bmIcon = document.getElementById('bookmark-icon');
+      const bmText = document.getElementById('bookmark-text');
+      if (isBookmarked) {
+        bmBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-amber-500/50 bg-amber-500/15 text-amber-600 dark:text-amber-400 transition-colors';
+        bmIcon.setAttribute('fill', 'currentColor');
+        bmText.textContent = 'Bookmarked';
+      } else {
+        bmBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-[#30363d] hover:border-amber-500/50 transition-colors text-slate-500 dark:text-[#8b949e]';
+        bmIcon.setAttribute('fill', 'none');
+        bmText.textContent = 'Bookmark';
+      }
+
+      // Question Text
+      document.getElementById('q-text').textContent = q.question;
+
+      // Code Block
+      const codeWrap = document.getElementById('q-code-wrapper');
+      if (q.code) {
+        codeWrap.classList.remove('hidden');
+        document.getElementById('q-code').textContent = q.code;
+      } else {
+        codeWrap.classList.add('hidden');
+      }
+
+      // Options
+      const optContainer = document.getElementById('options-container');
+      optContainer.innerHTML = '';
+
+      ['A', 'B', 'C', 'D'].forEach(letter => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectOption(letter);
+
+        let baseStyle = 'w-full text-left p-3.5 sm:p-4 rounded-xl border transition-all flex items-start gap-3.5 group ';
+        let badgeStyle = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs font-mono font-bold shrink-0 mt-0.5 transition-colors ';
+        let statusTag = '';
+
+        if (isExam) {
+          // Mock Exam styling (no right/wrong colors yet)
+          if (userAnswer === letter) {
+            baseStyle += 'border-indigo-500 bg-indigo-500/12 dark:bg-indigo-500/15 shadow-xs';
+            badgeStyle += 'bg-indigo-600 text-white';
+          } else {
+            baseStyle += 'border-slate-200 dark:border-[#30363d] bg-slate-50/70 dark:bg-[#0d1117] hover:border-indigo-500/60 hover:bg-slate-100 dark:hover:bg-[#1f242c]';
+            badgeStyle += 'bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] text-slate-600 dark:text-[#8b949e] group-hover:border-indigo-500';
+          }
+        } else {
+          // Instant Practice Mode styling
+          if (!userAnswer) {
+            baseStyle += 'border-slate-200 dark:border-[#30363d] bg-slate-50/70 dark:bg-[#0d1117] hover:border-indigo-500/60 hover:bg-slate-100 dark:hover:bg-[#1f242c] cursor-pointer';
+            badgeStyle += 'bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] text-slate-600 dark:text-[#8b949e] group-hover:border-indigo-500 group-hover:text-indigo-500';
+          } else {
+            btn.disabled = true;
+            if (letter === q.correct) {
+              baseStyle += 'border-emerald-500 bg-emerald-500/12 dark:bg-emerald-500/15 text-emerald-950 dark:text-emerald-100';
+              badgeStyle += 'bg-emerald-600 text-white';
+              statusTag = '<span class="ml-auto text-xs font-semibold text-emerald-600 dark:text-emerald-400 shrink-0">✓ Correct</span>';
+            } else if (letter === userAnswer && userAnswer !== q.correct) {
+              baseStyle += 'border-rose-500 bg-rose-500/12 dark:bg-rose-500/15 text-rose-950 dark:text-rose-100';
+              badgeStyle += 'bg-rose-600 text-white';
+              statusTag = '<span class="ml-auto text-xs font-semibold text-rose-600 dark:text-rose-400 shrink-0">✕ Your Pick</span>';
+            } else {
+              baseStyle += 'border-slate-200/70 dark:border-[#30363d]/60 bg-slate-50/40 dark:bg-[#0d1117]/50 opacity-55';
+              badgeStyle += 'bg-slate-200 dark:bg-[#161b22] text-slate-500';
+            }
+          }
+        }
+
+        btn.className = baseStyle;
+        btn.innerHTML = `
+          <span class="${badgeStyle}">${letter}</span>
+          <span class="text-xs sm:text-sm font-medium leading-relaxed font-mono sm:font-sans">${escapeHtml(q.options[letter])}</span>
+          ${statusTag}
+        `;
+        optContainer.appendChild(btn);
+      });
+
+      // Instant Feedback Panel
+      const fbPanel = document.getElementById('feedback-panel');
+      const retryBtn = document.getElementById('btn-retry');
+
+      if (!isExam && userAnswer) {
+        const isCorrect = userAnswer === q.correct;
+        fbPanel.classList.remove('hidden');
+        retryBtn.classList.remove('hidden');
+
+        if (isCorrect) {
+          fbPanel.className = 'mt-6 p-4 sm:p-5 rounded-xl border border-emerald-500/35 bg-emerald-500/10';
+          document.getElementById('fb-status-icon').className = 'w-6 h-6 rounded-full bg-emerald-600 flex items-center justify-center text-white text-xs font-bold';
+          document.getElementById('fb-status-icon').textContent = '✓';
+          document.getElementById('fb-status-title').textContent = `Correct! Option ${q.correct} is the official answer.`;
+          document.getElementById('fb-status-title').className = 'font-bold text-sm sm:text-base text-emerald-700 dark:text-emerald-400';
+        } else {
+          fbPanel.className = 'mt-6 p-4 sm:p-5 rounded-xl border border-rose-500/35 bg-rose-500/10';
+          document.getElementById('fb-status-icon').className = 'w-6 h-6 rounded-full bg-rose-600 flex items-center justify-center text-white text-xs font-bold';
+          document.getElementById('fb-status-icon').textContent = '✕';
+          document.getElementById('fb-status-title').textContent = `Incorrect — Official Answer is ${q.correct}`;
+          document.getElementById('fb-status-title').className = 'font-bold text-sm sm:text-base text-rose-700 dark:text-rose-400';
+        }
+
+        document.getElementById('fb-topic-badge').textContent = `Topic: ${q.topic}`;
+        document.getElementById('fb-explanation').innerHTML = formatInlineCode(q.explanation);
+      } else {
+        fbPanel.classList.add('hidden');
+        retryBtn.classList.add('hidden');
+      }
+
+      // Prev / Next Button states
+      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById('btn-next');
+      if (state.currentIndex === ids.length - 1) {
+        nextBtn.textContent = isExam ? 'Review Answers ↑' : 'End of Deck';
+        nextBtn.disabled = !isExam;
+      } else {
+        nextBtn.textContent = 'Next Question →';
+        nextBtn.disabled = false;
+      }
+    }
+
+    function renderPalette() {
+      const ids = getActiveQuestionList();
+      const desktopGrid = document.getElementById('palette-grid');
+      const mobileGrid = document.getElementById('mobile-palette-grid');
+      const isExam = state.studyMode === 'exam' && state.examActive;
+
+      document.getElementById('palette-count').textContent = `${ids.length} items`;
+
+      // Update Legend based on mode
+      const legend = document.getElementById('palette-legend');
+      if (isExam) {
+        legend.innerHTML = `
+          <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-indigo-600 inline-block"></i> Answered</span>
+          <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm border border-amber-400 inline-block"></i> Flagged</span>
+          <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-slate-200 dark:bg-[#0d1117] border border-slate-300 dark:border-[#30363d] inline-block"></i> Unanswered</span>
+        `;
+      } else {
+        legend.innerHTML = `
+          <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></i> Correct</span>
+          <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></i> Wrong</span>
+          <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm border border-amber-400 inline-block"></i> Flagged</span>
+          <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-slate-200 dark:bg-[#0d1117] border border-slate-300 dark:border-[#30363d] inline-block"></i> Unseen</span>
+        `;
+      }
+
+      const buildButtons = (container, closeDrawerOnClick) => {
+        container.innerHTML = '';
+        ids.forEach((qId, idx) => {
+          const q = QUESTIONS.find(item => item.id === qId);
+          const isCurrent = idx === state.currentIndex;
+          const isFlagged = state.bookmarks.includes(qId);
+
+          let cls = 'h-8 rounded-lg text-xs font-mono font-semibold transition-all flex items-center justify-center relative ';
+
+          if (isExam) {
+            const ans = state.examAnswers[qId];
+            if (ans) {
+              cls += 'bg-indigo-600 text-white ';
+            } else {
+              cls += 'bg-slate-100 dark:bg-[#0d1117] text-slate-600 dark:text-[#8b949e] border border-slate-200 dark:border-[#30363d] ';
+            }
+          } else {
+            const ans = state.answers[qId];
+            if (!ans) {
+              cls += 'bg-slate-100 dark:bg-[#0d1117] text-slate-600 dark:text-[#8b949e] border border-slate-200 dark:border-[#30363d] hover:border-indigo-500 ';
+            } else if (ans === q.correct) {
+              cls += 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-500/40 ';
+            } else {
+              cls += 'bg-rose-500/20 text-rose-700 dark:text-rose-400 border border-rose-500/40 ';
+            }
+          }
+
+          if (isCurrent) {
+            cls += 'ring-2 ring-indigo-500 ring-offset-1 dark:ring-offset-[#161b22] ';
+          }
+          if (isFlagged) {
+            cls += 'border-amber-400 ';
+          }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = cls;
+          btn.textContent = idx + 1;
+          btn.title = `${q.moduleLabel} ${q.qNum}: ${q.topic}`;
+          btn.onclick = () => {
+            jumpToIndex(idx);
+            if (closeDrawerOnClick) togglePaletteDrawer();
+          };
+
+          if (isFlagged) {
+            const dot = document.createElement('span');
+            dot.className = 'absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-amber-400';
+            btn.appendChild(dot);
+          }
+
+          container.appendChild(btn);
+        });
+      };
+
+      buildButtons(desktopGrid, false);
+      buildButtons(mobileGrid, true);
+    }
+
+    // =========================================================================
+    // 10. EXAM SCORECARD & ANSWER KEY REVIEW RENDERER
+    // =========================================================================
+    function renderExamScorecard() {
+      const qList = state.examQuestions.map(id => QUESTIONS.find(q => q.id === id));
+      let correct = 0, wrong = 0, skipped = 0;
+
+      const sectionStats = {};
+
+      qList.forEach(q => {
+        const picked = state.examAnswers[q.id];
+        const secKey = `${q.module === 'bootstrap' ? 'BS' : 'CSS'} • ${q.section.split('–')[0].trim()}`;
+        if (!sectionStats[secKey]) sectionStats[secKey] = { total: 0, correct: 0, fullTitle: q.section };
+        sectionStats[secKey].total++;
+
+        if (!picked) {
+          skipped++;
+        } else if (picked === q.correct) {
+          correct++;
+          sectionStats[secKey].correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const total = qList.length;
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const mins = Math.floor(state.examDurationUsed / 60);
+      const secs = state.examDurationUsed % 60;
+
+      document.getElementById('exam-time-taken').textContent = `Completed in ${mins}m ${secs}s`;
+      document.getElementById('exam-final-score').textContent = `${correct} / ${total}`;
+      document.getElementById('exam-percentage-badge').textContent = `${pct}%`;
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-wrong').textContent = wrong;
+      document.getElementById('res-skipped').textContent = skipped;
+
+      // Section Breakdown Cards
+      const secGrid = document.getElementById('section-breakdown-grid');
+      secGrid.innerHTML = '';
+      Object.entries(sectionStats).forEach(([label, data]) => {
+        const secPct = Math.round((data.correct / data.total) * 100);
+        const div = document.createElement('div');
+        div.className = 'p-3 rounded-xl bg-slate-50 dark:bg-[#0d1117] border border-slate-200 dark:border-[#30363d]';
+        div.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-semibold mb-1">
+            <span class="truncate pr-2" title="${escapeHtml(data.fullTitle)}">${escapeHtml(label)}</span>
+            <span class="font-mono text-indigo-600 dark:text-indigo-400">${data.correct}/${data.total} (${secPct}%)</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-[#161b22] overflow-hidden">
+            <div class="h-full bg-indigo-500 rounded-full" style="width: ${secPct}%"></div>
+          </div>
+        `;
+        secGrid.appendChild(div);
+      });
+
+      renderExamReviewList();
+    }
+
+    function filterExamReview(filter) {
+      state.examReviewFilter = filter;
+      document.querySelectorAll('.rfilter-btn').forEach(btn => {
+        if (btn.dataset.rfilter === filter) {
+          btn.className = 'rfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white';
+        } else {
+          btn.className = 'rfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-[#0d1117] text-slate-600 dark:text-[#8b949e]';
+        }
+      });
+      renderExamReviewList();
+    }
+
+    function renderExamReviewList() {
+      const container = document.getElementById('exam-review-list');
+      container.innerHTML = '';
+
+      const qList = state.examQuestions.map(id => QUESTIONS.find(q => q.id === id));
+      const filtered = qList.filter(q => {
+        const picked = state.examAnswers[q.id];
+        if (state.examReviewFilter === 'correct') return picked === q.correct;
+        if (state.examReviewFilter === 'wrong') return picked && picked !== q.correct;
+        if (state.examReviewFilter === 'unanswered') return !picked;
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="p-8 text-center rounded-2xl bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] text-sm text-slate-500">No questions in this review category.</div>`;
+        return;
+      }
+
+      filtered.forEach((q, i) => {
+        const picked = state.examAnswers[q.id];
+        const isCorrect = picked === q.correct;
+        const statusBadge = !picked
+          ? '<span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-500/15 text-slate-500">Unanswered</span>'
+          : isCorrect
+            ? '<span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/15 text-emerald-500">✓ +1 Mark</span>'
+            : '<span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-rose-500/15 text-rose-500">✕ 0 Marks</span>';
+
+        const card = document.createElement('div');
+        card.className = 'p-5 rounded-2xl bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d]';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-mono font-bold text-indigo-500">${q.moduleLabel} ${q.qNum} • ${escapeHtml(q.topic)}</span>
+            ${statusBadge}
+          </div>
+          <p class="font-semibold text-sm sm:text-base mb-3">${escapeHtml(q.question)}</p>
+          ${q.code ? `<pre class="p-3 mb-3 rounded-xl bg-slate-900 dark:bg-[#0d1117] text-xs font-mono text-sky-300 overflow-x-auto"><code>${escapeHtml(q.code)}</code></pre>` : ''}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm mb-3">
+            ${['A', 'B', 'C', 'D'].map(l => {
+              let optCls = 'p-2.5 rounded-lg border ';
+              if (l === q.correct) optCls += 'border-emerald-500/60 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold';
+              else if (l === picked) optCls += 'border-rose-500/60 bg-rose-500/10 text-rose-700 dark:text-rose-300';
+              else optCls += 'border-slate-200 dark:border-[#30363d] opacity-70';
+              return `<div class="${optCls}"><span class="font-mono font-bold mr-1.5">${l}.</span>${escapeHtml(q.options[l])}</div>`;
+            }).join('')}
+          </div>
+          <p class="text-xs text-slate-600 dark:text-[#8b949e] bg-slate-50 dark:bg-[#0d1117] p-3 rounded-xl border border-slate-200/70 dark:border-[#30363d]">
+            <strong class="text-slate-800 dark:text-slate-200">Explanation:</strong> ${formatInlineCode(q.explanation)}
+          </p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 11. MODALS, DRAWER & KEYBOARD SHORTCUTS
+    // =========================================================================
+    function togglePaletteDrawer() {
+      const modal = document.getElementById('mobile-palette-modal');
+      modal.classList.toggle('hidden');
+    }
+
+    function openResetModal() {
+      showCustomModal(
+        'Reset All Practice Progress?',
+        'This will clear your solved answers, accuracy streak, mistakes queue, and bookmarked questions.',
+        () => {
+          state.answers = {};
+          state.mistakes = [];
+          state.bookmarks = [];
+          state.streak = 0;
+          state.bestStreak = 0;
+          saveState();
+          rebuildFilteredDeck();
+          renderAll();
+        }
+      );
+    }
+
+    function showCustomModal(title, body, onConfirm) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      modalConfirmCallback = onConfirm;
+      const modal = document.getElementById('custom-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCustomModal() {
+      const modal = document.getElementById('custom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modalConfirmCallback = null;
+    }
+
+    document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+      if (modalConfirmCallback) modalConfirmCallback();
+      closeCustomModal();
+    });
+
+    // Global Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+      if (!document.getElementById('custom-modal').classList.contains('hidden')) {
+        if (e.key === 'Escape') closeCustomModal();
+        return;
+      }
+
+      const key = e.key.toUpperCase();
+      if (['A', '1'].includes(key)) selectOption('A');
+      else if (['B', '2'].includes(key)) selectOption('B');
+      else if (['C', '3'].includes(key)) selectOption('C');
+      else if (['D', '4'].includes(key)) selectOption('D');
+      else if (e.key === 'ArrowRight') nextQuestion();
+      else if (e.key === 'ArrowLeft') prevQuestion();
+      else if (key === 'F') toggleBookmarkCurrent();
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', loadState);
+  </script>
+</body>
+</html>
